@@ -1,5 +1,9 @@
 # SpliceWeave 0.1.8
 
+## Manuscript
+
+Integrating short- and long-read RNA sequencing for isoform reconstruction and splicing analysis with SpliceWeave
+
 Download the [SpliceWeave 0.1.8 source archive](SpliceWeave-0.1.8-public-source.zip) for implementation revision `solver.1`. Extract the archive before running the installation and replay commands below. Local paths in this README are relative to the extracted directory.
 
 - Source archive SHA-256: `2b52e22e861277e2a81cc35b1a616b4d4b7a44c065742f8c8c54d2cb1f270d97`

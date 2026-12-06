@@ -140,6 +140,19 @@ Outputs:
 
 Detailed rules and limitations: `src/spliceweave/CORRECT.md`.
 
+### Sequence-aware veto evaluated for junction correction
+
+The frozen 0.1.8 release (internal revision `solver.1`) runs the catalogue-based `correct` command documented above. A separate research implementation evaluated a sequence-aware veto on proposed junction moves. The results below describe that implementation. Running the frozen wheel reproduces the baseline correction workflow.
+
+For each proposed intron move, the implementation scores only the boundaries that move. It extracts reference sequence in transcript orientation, averages the raw site probabilities from the five pretrained SpliceAI models, and compares donor with donor or acceptor with acceptor. Repeated observations at the same reference coordinate and strand can reuse a score. See the [SpliceAI paper](https://doi.org/10.1016/j.cell.2018.12.015) and the [upstream model documentation and licensing terms](https://github.com/Illumina/SpliceAI#license).
+
+SpliceWeave vetoes the entire proposed move when **both** conditions hold:
+
+- Every moved boundary has a higher score at its original coordinate than at its proposed coordinate.
+- At least one moved boundary has an original score of **0.50 or higher** and an original-minus-proposed difference of **0.25 or more**.
+
+These thresholds belong to the SpliceWeave decision rule. The implementation checks the resulting intron-chain geometry and logs the evidence for rejected moves. In the source-labelled mouse benchmark (Fig. 2b), the veto prevented 1,867 damaged read observations at a single acceptor while preserving all 99 repairs. In the external mouse chr9 benchmark (Fig. 2h), repairs fell from 29 to 27 of 100 initially incorrect windows. These counts describe the benefit and cost observed on the respective benchmarks.
+
 ## 2. Complete intron-chain reconstruction
 
 ```bash
@@ -335,3 +348,5 @@ The 2026-12-04 code freeze passed 83 regression tests and installed-wheel replay
 ## Changelog
 
 - **2026-12-04 — SpliceWeave 0.1.8:** Fixed solver iteration issues.
+
+- **2026-12-06:** Added SpliceAI documentation.

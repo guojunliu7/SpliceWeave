@@ -1,8 +1,23 @@
 # SpliceWeave 0.1.8
 
+## Manuscript
+
+Integrating short- and long-read RNA sequencing for isoform reconstruction and splicing analysis with SpliceWeave
+
+Download the [SpliceWeave 0.1.8 source archive](SpliceWeave-0.1.8-public-source.zip) for implementation revision `solver.1`. Extract the archive before running the installation and replay commands below. Local paths in this README are relative to the extracted directory.
+
+- Source archive SHA-256: `f03a474ff0db84b134e5d1592df3f3efe90aaf2a39f2bf6c12d29a3325d8c26f`
+- Included wheel SHA-256: `0e8e40d90965455c32da87dfb690531e410f3578aad3d2c981e8c2be96e8a78a`
+
+The included frozen wheel is the original manuscript artifact. Source distributions and wheels built from the licensed source carry MIT metadata.
+
 SpliceWeave integrates short-read RNA-seq and long-read transcript sequencing evidence for splice-junction correction, complete intron-chain reconstruction, transcript quantification, and differential splice-branch usage analysis.
 
-The current freeze is **SpliceWeave 0.1.8**, dated **2026-12-04**, with internal implementation revision `solver.1` (previous experiment label: `0.1.8+solver.1`). See [current_release.json](current_release.json) and [FREEZE.txt](FREEZE.txt) for provenance. Historical experiment labels refer to their original snapshots.
+The current freeze is **SpliceWeave 0.1.8**, dated **2026-12-04**, with internal implementation revision `solver.1` (previous experiment label: `0.1.8+solver.1`). See `current_release.json` and `FREEZE.txt` for provenance. Historical experiment labels refer to their original snapshots.
+
+## License
+
+SpliceWeave source code and software documentation are available under the [MIT License](LICENSE). Copyright (c) 2026 Guojun Liu, Inner Mongolia University of Science and Technology. Third-party dependencies and data remain subject to their respective terms.
 
 ## Installation
 
@@ -123,7 +138,7 @@ Outputs:
 - `junction_decisions.tsv.gz`: original/final junctions, candidates, actions, and reasons.
 - `read_status.tsv` and `summary.json`: read-level decisions and run provenance.
 
-Detailed rules and limitations: [CORRECT.md](src/spliceweave/CORRECT.md).
+Detailed rules and limitations: `src/spliceweave/CORRECT.md`.
 
 ## 2. Complete intron-chain reconstruction
 
@@ -141,7 +156,7 @@ The default `joint` policy combines chain support, short-read junction evidence,
 
 Principal outputs are `models.gtf`, `chain_decisions.tsv`, `read_evidence.tsv.gz`, `baseline_decisions.tsv.gz`, `geometry_decisions.tsv.gz`, `direction_decisions.tsv.gz`, `witnesses.json`, and `summary.json`. Nested candidates withheld as `fragment_or_short_isoform` require additional evidence before being interpreted as independent transcripts.
 
-Detailed workflow: [ASSEMBLY.md](src/spliceweave/ASSEMBLY.md).
+Detailed workflow: `src/spliceweave/ASSEMBLY.md`.
 
 ## 3. Transcript abundance estimation
 
@@ -171,7 +186,7 @@ spliceweave quantify \
   --out-dir results/quant_replay/sample1
 ```
 
-Detailed model and input filters: [QUANTIFICATION.md](src/spliceweave/QUANTIFICATION.md). Its historical release notes describe earlier validation; the current budget is recorded in [quantification_freeze_20261204.json](configs/quantification_freeze_20261204.json).
+Detailed model and input filters: `src/spliceweave/QUANTIFICATION.md`. Its historical release notes describe earlier validation; the current budget is recorded in `configs/quantification_freeze_20261204.json`.
 
 ## 4. Event-level molecular usage
 
@@ -186,7 +201,7 @@ spliceweave event-psi \
 
 Use `TPM` for the joint estimate or `SR_TPM` for its short-read control. Usage is the abundance assigned to branch B divided by the abundance assigned to A plus B. Other local paths and denominator coverage are audited. Missing transcript abundance is not automatically zero.
 
-For descriptive molecular changes, subtract the reference-group mean sample usage from the comparison-group mean, weighting biological samples equally. This adapter does **not** calculate a P value. TPM and estimated PSI must not be submitted as integer molecule counts to the tests below. External validation of this adapter remains experimental. See [EVENT_ABUNDANCE.md](src/spliceweave/EVENT_ABUNDANCE.md).
+For descriptive molecular changes, subtract the reference-group mean sample usage from the comparison-group mean, weighting biological samples equally. This adapter does **not** calculate a P value. TPM and estimated PSI must not be submitted as integer molecule counts to the tests below. External validation of this adapter remains experimental. See `src/spliceweave/EVENT_ABUNDANCE.md`.
 
 ## 5. Differential splicing: choosing a command
 
@@ -228,7 +243,7 @@ For counting directly from SR BAMs, replace `--counts` with `--events inputs/eve
 
 Defaults: 20 informative fragments in every sample; exact enumeration up to 10,000 allocations, otherwise 10,000 random permutations; seed 1; BH threshold 0.05, with IR and non-IR tested families handled separately. Outputs include `differential_events.tsv`, `sample_usage.tsv`, and `summary.json`; BAM mode additionally produces branch-count audit outputs.
 
-Details: [DIFFERENTIAL.md](src/spliceweave/DIFFERENTIAL.md).
+Details: `src/spliceweave/DIFFERENTIAL.md`.
 
 ### B. Replicate-aware bootstrap count test
 
@@ -245,7 +260,7 @@ The model estimates biological overdispersion and uses cross-gene dispersion inf
 
 Optional `--coverage-rescue results/event_usage/event_usage.tsv` enables experimental abundance-based ranking. Confirm the actual event-usage output path from your run. Rescue is off by default and changes the default minimum count threshold to 1 unless explicitly overridden. Its additional `coverage_rescue.tsv` is exploratory; its ranking score must not be interpreted as independently calibrated FDR. Use the standard count result for count-test P and q values.
 
-Details: [COUNT_DIFFERENTIAL.md](src/spliceweave/COUNT_DIFFERENTIAL.md).
+Details: `src/spliceweave/COUNT_DIFFERENTIAL.md`.
 
 ### C. Joint SR/LR differential analysis
 
@@ -275,7 +290,7 @@ Both platforms must correspond to the **same biological sample** in each row. Ma
 
 The command reports SR and LR effects, their equal-weight joint average, directional conjunction, and platform interaction. Defaults require 20 SR and 5 LR informative observations in every sample for joint testing and use BY adjustment. A significant joint average does not establish independent agreement between platforms. Inspect `joint_differential_events.tsv`, `short/`, `long/`, and `summary.json`; BAM mode also saves generated counts and event exclusions.
 
-Details: [JOINT_DIFFERENTIAL.md](src/spliceweave/JOINT_DIFFERENTIAL.md).
+Details: `src/spliceweave/JOINT_DIFFERENTIAL.md`.
 
 ## Recommended workflows
 
@@ -306,10 +321,10 @@ The basic correction policy can modify true sites if the supplied guidance is un
 
 Record the package build, implementation revision, input references, command line, sample pairing, and output `summary.json`. Public version `0.1.8` alone does not distinguish all historical builds.
 
-- [current_release.json](current_release.json): current implementation and wheel hash.
-- [FREEZE.txt](FREEZE.txt): frozen release and replay instructions.
-- [SHA256SUMS.txt](SHA256SUMS.txt): file checksums.
-- [verification.json](verification.json): recorded verification results.
+- `current_release.json`: current implementation and wheel hash.
+- `FREEZE.txt`: frozen release and replay instructions.
+- `SHA256SUMS.txt`: file checksums.
+- `verification.json`: recorded verification results.
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
@@ -320,9 +335,3 @@ The 2026-12-04 code freeze passed 83 regression tests and installed-wheel replay
 ## Changelog
 
 - **2026-12-04 — SpliceWeave 0.1.8:** Fixed solver iteration issues.
-
-## Source archive
-
-Download [the frozen source archive](SpliceWeave-0.1.8-public-source.zip). Extract it before running the installation commands above.
-
-Archive SHA256: `2b52e22e861277e2a81cc35b1a616b4d4b7a44c065742f8c8c54d2cb1f270d97`.

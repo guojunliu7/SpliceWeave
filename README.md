@@ -6,14 +6,18 @@ Integrating short- and long-read RNA sequencing for isoform reconstruction and s
 
 Download the [SpliceWeave 0.1.8 source archive](SpliceWeave-0.1.8-public-source.zip) for implementation revision `solver.1`. Extract the archive before running the installation and replay commands below. Local paths in this README are relative to the extracted directory.
 
-- Source archive SHA-256: `2b52e22e861277e2a81cc35b1a616b4d4b7a44c065742f8c8c54d2cb1f270d97`
+- Source archive SHA-256: `f03a474ff0db84b134e5d1592df3f3efe90aaf2a39f2bf6c12d29a3325d8c26f`
 - Included wheel SHA-256: `0e8e40d90965455c32da87dfb690531e410f3578aad3d2c981e8c2be96e8a78a`
 
-No software license has been selected yet. Public access to the source archive does not grant permission to redistribute or modify it.
+The included frozen wheel is the original manuscript artifact. Source distributions and wheels built from the licensed source carry MIT metadata.
 
 SpliceWeave integrates short-read RNA-seq and long-read transcript sequencing evidence for splice-junction correction, complete intron-chain reconstruction, transcript quantification, and differential splice-branch usage analysis.
 
 The current freeze is **SpliceWeave 0.1.8**, dated **2026-12-04**, with internal implementation revision `solver.1` (previous experiment label: `0.1.8+solver.1`). See `current_release.json` and `FREEZE.txt` for provenance. Historical experiment labels refer to their original snapshots.
+
+## License
+
+SpliceWeave source code and software documentation are available under the [MIT License](LICENSE). Copyright (c) 2026 Guojun Liu, Inner Mongolia University of Science and Technology. Third-party dependencies and data remain subject to their respective terms.
 
 ## Installation
 
